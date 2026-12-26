@@ -1,69 +1,739 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ajay Gaikwad's personal portfolio">
-  <title>Ajay Gaikwad | Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajay Gaikwad — Web Developer & Designer</title>
+<meta name="description" content="Ajay Gaikwad — Web Developer, Web Designer & UI/UX Designer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0714;
+    --bg-soft:#130B24;
+    --surface:#1B1130;
+    --surface-2:#241640;
+    --line:rgba(244,238,255,0.10);
+    --text:#F4EEFF;
+    --muted:#B4A6D6;
+    --coral:#FF6B6B;
+    --violet:#8B5CF6;
+    --cyan:#34D3E0;
+    --amber:#FFC857;
+    --grad: linear-gradient(120deg, var(--coral) 0%, var(--violet) 52%, var(--cyan) 100%);
+    --grad-soft: linear-gradient(120deg, rgba(255,107,107,0.18), rgba(139,92,246,0.18) 52%, rgba(52,211,224,0.18) 100%);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:700;
+    margin:0;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  ::selection{background:var(--violet); color:#fff;}
+  :focus-visible{outline:2px solid var(--cyan); outline-offset:3px;}
+
+  .grad-text{
+    background:var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* ---------- background atmosphere ---------- */
+  .atmosphere{
+    position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  }
+  .blob{
+    position:absolute; border-radius:50%; filter:blur(90px); opacity:0.5;
+    animation: drift 22s ease-in-out infinite;
+  }
+  .blob.b1{width:520px;height:520px; background:var(--coral); top:-160px; left:-120px; animation-delay:0s;}
+  .blob.b2{width:460px;height:460px; background:var(--violet); top:20%; right:-160px; animation-delay:-7s;}
+  .blob.b3{width:420px;height:420px; background:var(--cyan); bottom:-160px; left:20%; animation-delay:-14s;}
+  @keyframes drift{
+    0%,100%{ transform: translate(0,0) scale(1); }
+    33%{ transform: translate(40px,-30px) scale(1.08); }
+    66%{ transform: translate(-30px,20px) scale(0.95); }
+  }
+  .noise{
+    position:absolute; inset:0;
+    background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+
+  section{ position:relative; z-index:1; }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(14px);
+    background:rgba(10,7,20,0.65);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:1120px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:18px;}
+  .brand-mark{
+    width:34px; height:34px; border-radius:10px; background:var(--grad);
+    display:flex; align-items:center; justify-content:center; font-size:14px; color:#0A0714; font-weight:800;
+  }
+  nav ul{ display:flex; gap:28px; list-style:none; margin:0; padding:0; }
+  nav a{ font-size:14.5px; color:var(--muted); transition:color .25s; position:relative; }
+  nav a:hover{ color:var(--text); }
+  nav a::after{
+    content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px;
+    background:var(--grad); transition:width .25s;
+  }
+  nav a:hover::after{ width:100%; }
+  .nav-links{ display:flex; align-items:center; gap:28px; }
+  .btn-ghost{
+    padding:9px 18px; border-radius:999px; border:1px solid var(--line); font-size:14px;
+    display:flex; align-items:center; gap:6px; transition:border-color .25s, transform .2s;
+  }
+  .btn-ghost:hover{ border-color:var(--cyan); transform:translateY(-1px); }
+  .menu-btn{ display:none; background:none; border:none; color:var(--text); }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:110px 0 90px; }
+  .hero-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13.5px; color:var(--muted); margin-bottom:22px;
+  }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px var(--cyan); animation:pulse 2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+  .hero h1{ font-size:clamp(38px,5.6vw,64px); }
+  .role-line{
+    margin-top:14px; font-size:clamp(18px,2.4vw,24px); color:var(--muted); font-weight:500;
+    height:1.5em; display:flex; align-items:center;
+  }
+  #role-text{ color:var(--text); font-weight:600; margin-left:8px; }
+  .cursor{ display:inline-block; width:2px; height:1.1em; background:var(--cyan); margin-left:3px; animation:blink 1s step-end infinite; vertical-align:middle;}
+  @keyframes blink{ 50%{ opacity:0; } }
+  .hero p.lede{ margin-top:22px; max-width:52ch; color:var(--muted); font-size:16.5px; }
+  .hero-ctas{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
+  .btn-primary{
+    padding:13px 26px; border-radius:999px; background:var(--grad); color:#0A0714; font-weight:700; font-size:15px;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .25s, box-shadow .25s;
+    box-shadow:0 10px 30px -10px rgba(139,92,246,0.6);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 34px -8px rgba(139,92,246,0.75); }
+  .btn-secondary{
+    padding:13px 26px; border-radius:999px; border:1px solid var(--line); font-weight:600; font-size:15px;
+    display:inline-flex; align-items:center; gap:8px; transition:border-color .25s, transform .25s;
+  }
+  .btn-secondary:hover{ border-color:var(--coral); transform:translateY(-2px); }
+  .hero-socials{ display:flex; gap:16px; margin-top:32px; }
+  .hero-socials a{
+    width:40px; height:40px; border-radius:50%; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; transition:all .25s;
+  }
+  .hero-socials a:hover{ border-color:transparent; background:var(--grad); color:#0A0714; transform:translateY(-3px) rotate(-6deg); }
+
+  .avatar-wrap{ position:relative; justify-self:center; }
+  .avatar-ring{
+    width:300px; height:300px; border-radius:36% 64% 62% 38% / 42% 40% 60% 58%;
+    background:var(--grad); padding:5px;
+    animation: morph 10s ease-in-out infinite;
+    display:flex; align-items:center; justify-content:center;
+  }
+  @keyframes morph{
+    0%,100%{ border-radius:36% 64% 62% 38% / 42% 40% 60% 58%; }
+    50%{ border-radius:58% 42% 40% 60% / 36% 64% 36% 64%; }
+  }
+  .avatar-inner{
+    width:100%; height:100%; border-radius:inherit;
+    background:var(--surface); display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .avatar-inner img{ width:100%; height:100%; object-fit:cover; }
+  .avatar-initials{ font-family:'Bricolage Grotesque',sans-serif; font-size:72px; font-weight:800; color:var(--muted); }
+  .avatar-badge{
+    position:absolute; bottom:14px; right:0; background:var(--surface-2); border:1px solid var(--line);
+    padding:10px 16px; border-radius:14px; font-size:13px; display:flex; align-items:center; gap:8px;
+    box-shadow:0 10px 30px -14px rgba(0,0,0,0.6);
+  }
+  .avatar-badge b{ font-family:'Bricolage Grotesque',sans-serif; }
+
+  /* marquee strip */
+  .marquee{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:18px 0; overflow:hidden; background:var(--bg-soft);
+  }
+  .marquee-track{
+    display:flex; gap:48px; width:max-content;
+    animation:scroll-left 26s linear infinite;
+  }
+  .marquee:hover .marquee-track{ animation-play-state:paused; }
+  @keyframes scroll-left{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  .marquee-item{ display:flex; align-items:center; gap:10px; font-size:15px; color:var(--muted); white-space:nowrap; }
+  .marquee-item .sep{ color:var(--violet); }
+
+  /* ---------- section heading ---------- */
+  .section{ padding:100px 0; }
+  .section-head{ max-width:640px; margin-bottom:52px; }
+  .section-tag{ color:var(--cyan); font-size:14px; font-weight:600; margin-bottom:10px; display:block; }
+  .section-head h2{ font-size:clamp(28px,4vw,40px); }
+  .section-head p{ color:var(--muted); margin-top:14px; font-size:16px; }
+
+  /* ---------- about ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.2fr 1fr; gap:64px; align-items:start; }
+  .about-grid p{ color:var(--muted); font-size:16.5px; margin-bottom:18px; max-width:56ch; }
+  .about-grid p b{ color:var(--text); font-weight:600; }
+  .stats{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .stat-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+    transition:transform .3s, border-color .3s;
+  }
+  .stat-card:hover{ transform:translateY(-4px); border-color:var(--violet); }
+  .stat-num{ font-family:'Bricolage Grotesque',sans-serif; font-size:38px; font-weight:800; }
+  .stat-label{ color:var(--muted); font-size:13.5px; margin-top:6px; }
+
+  /* ---------- skills ---------- */
+  .skills-cats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; }
+  .skill-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px;
+    transition:transform .3s, border-color .3s;
+  }
+  .skill-card:hover{ transform:translateY(-5px); border-color:var(--cyan); }
+  .skill-card .icon{
+    width:42px; height:42px; border-radius:12px; background:var(--grad-soft);
+    display:flex; align-items:center; justify-content:center; font-size:19px; margin-bottom:16px;
+  }
+  .skill-card h3{ font-size:17px; margin-bottom:12px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-size:13px; padding:6px 12px; border-radius:999px; background:var(--surface-2);
+    color:var(--muted); border:1px solid var(--line); transition:all .25s;
+  }
+  .chip:hover{ color:var(--text); border-color:var(--coral); transform:translateY(-2px); }
+
+  /* ---------- timeline ---------- */
+  .timeline{ position:relative; padding-left:36px; }
+  .timeline::before{
+    content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(var(--coral), var(--violet), var(--cyan));
+  }
+  .tl-item{ position:relative; margin-bottom:44px; }
+  .tl-item:last-child{ margin-bottom:0; }
+  .tl-dot{
+    position:absolute; left:-36px; top:4px; width:14px; height:14px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--cyan); box-shadow:0 0 0 4px var(--bg-soft);
+  }
+  .tl-item h3{ font-size:19px; }
+  .tl-meta{ color:var(--muted); font-size:14px; margin:6px 0 12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .tl-meta .tag{ background:var(--surface-2); padding:3px 10px; border-radius:999px; font-size:12.5px; }
+  .tl-item ul{ margin:0; padding-left:18px; color:var(--muted); font-size:15px; }
+  .tl-item li{ margin-bottom:6px; }
+  .tl-item ul li::marker{ color:var(--violet); }
+
+  /* ---------- projects ---------- */
+  .project-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; }
+  .project-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px;
+    transition:transform .3s, border-color .3s; display:flex; flex-direction:column; height:100%;
+  }
+  .project-card:hover{ transform:translateY(-5px); border-color:var(--coral); }
+  .project-card h3{ font-size:18px; margin-bottom:10px; }
+  .project-card p{ color:var(--muted); font-size:14.5px; flex-grow:1; }
+  .project-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+  .project-tags span{ font-size:12px; padding:4px 10px; background:var(--surface-2); border-radius:999px; color:var(--muted); }
+
+  /* ---------- certifications ---------- */
+  .cert-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  .cert-card{
+    perspective:1200px; height:190px;
+  }
+  .cert-inner{
+    position:relative; width:100%; height:100%; transition:transform .6s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .cert-card:hover .cert-inner{ transform:rotateY(180deg); }
+  .cert-face{
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:var(--radius);
+    border:1px solid var(--line); padding:22px; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .cert-front{ background:var(--surface); }
+  .cert-front .cert-issuer{ font-size:13px; color:var(--cyan); font-weight:600; }
+  .cert-front h3{ font-size:17px; margin-top:10px; }
+  .cert-front .cert-date{ color:var(--muted); font-size:13px; }
+  .cert-back{
+    background:var(--grad); color:#0A0714; transform:rotateY(180deg);
+    justify-content:center; align-items:flex-start; gap:8px;
+  }
+  .cert-back p{ font-size:13.5px; margin:0; font-weight:500; }
+  .cert-back .cert-back-title{ font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:16px; }
+
+  /* ---------- education ---------- */
+  .edu-list{ display:flex; flex-direction:column; gap:18px; }
+  .edu-item{
+    display:flex; justify-content:space-between; gap:20px; padding:20px 0; border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .edu-item:last-child{ border-bottom:none; }
+  .edu-item h3{ font-size:16.5px; }
+  .edu-item .school{ color:var(--muted); font-size:14.5px; margin-top:4px; }
+  .edu-score{ font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:18px; color:var(--cyan); white-space:nowrap; }
+
+  /* ---------- contact ---------- */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .contact-grid h2{ font-size:clamp(30px,4.4vw,44px); }
+  .contact-grid p.lede{ color:var(--muted); margin-top:16px; max-width:46ch; font-size:16px; }
+  .contact-list{ margin-top:30px; display:flex; flex-direction:column; gap:14px; }
+  .contact-list a{
+    display:flex; align-items:center; gap:14px; font-size:15.5px; color:var(--text);
+    padding:14px 18px; border:1px solid var(--line); border-radius:14px; transition:all .25s;
+  }
+  .contact-list a:hover{ border-color:var(--violet); transform:translateX(6px); }
+  .contact-list .ic{ width:36px; height:36px; border-radius:10px; background:var(--grad-soft); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+  .contact-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:40px;
+    position:relative; overflow:hidden;
+  }
+  .contact-card::before{
+    content:''; position:absolute; width:220px; height:220px; background:var(--grad); filter:blur(70px); opacity:0.35;
+    top:-60px; right:-60px;
+  }
+  .contact-card h3{ font-size:20px; position:relative; }
+  .contact-card p{ color:var(--muted); font-size:14.5px; margin-top:10px; position:relative; }
+  .avail-dot{ display:inline-flex; align-items:center; gap:8px; font-size:13.5px; color:var(--muted); margin-top:20px; position:relative; }
+  .avail-dot .d{ width:8px; height:8px; border-radius:50%; background:#4ADE80; box-shadow:0 0 8px #4ADE80; animation:pulse 2s infinite; }
+
+  footer{ padding:44px 0; border-top:1px solid var(--line); }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-row .brand{ font-size:16px; }
+  .footer-socials{ display:flex; gap:14px; }
+  .footer-socials a{ color:var(--muted); font-size:14px; transition:color .25s; }
+  .footer-socials a:hover{ color:var(--cyan); }
+  .footer-note{ color:var(--muted); font-size:13px; }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .avatar-wrap{ order:-1; }
+    .about-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+    nav ul{ display:none; }
+    .btn-ghost span.label{ display:none; }
+  }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="logo" href="#home">Ajay<span>.</span></a>
-      <nav aria-label="Main navigation">
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+
+<div class="atmosphere">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="noise"></div>
+</div>
+
+<header>
+  <div class="navbar">
+    <div class="brand"><span class="brand-mark">AG</span> Ajay Gaikwad</div>
+    <div class="nav-links">
+      <nav><ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul></nav>
+      <a class="btn-ghost" href="mailto:ajaygaikwad0820@gmail.com"><span class="label">Say hello</span> ↗</a>
     </div>
-  </header>
-  <main id="home">
-    <section class="hero container">
-      <div class="hero-copy">
-        <p class="eyebrow">MCA Student · Aspiring Developer</p>
-        <h1>Hello, I'm <span>Ajay Gaikwad</span></h1>
-        <p class="intro">I enjoy building clean, useful and responsive web experiences while learning modern software development.</p>
-        <a class="button" href="#projects">Explore my work</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Open to web development & design roles</span>
+      <h1>Ajay <span class="grad-text">Gaikwad</span></h1>
+      <div class="role-line">I build <span id="role-text">responsive websites</span><span class="cursor"></span></div>
+      <p class="lede">A Computer Science graduate who designs and builds clean, responsive web experiences — from Figma mockups to production code — with a growing focus on cloud infrastructure on Microsoft Azure.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#experience">View my work</a>
+        <a class="btn-secondary" href="#contact">Get in touch</a>
       </div>
-      <div class="hero-art" role="img" aria-label="Abstract illustration representing web development">
-        <div class="art-card"><span>&lt;/&gt;</span><small>CREATE · LEARN · BUILD</small></div>
+      <div class="hero-socials">
+        <a href="mailto:ajaygaikwad0820@gmail.com" aria-label="Email" title="Email">✉</a>
+        <a href="tel:+919637243692" aria-label="Phone" title="Call">☎</a>
+        <a href="https://linkedin.com/in/ajay-gaikwad-658a35294" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">in</a>
+        <a href="https://github.com/ajaygaikwad2328-hue" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">GH</a>
       </div>
-    </section>
-    <section id="about" class="section container">
-      <p class="eyebrow">A little about me</p><h2>About Me</h2>
-      <p class="section-text">I am an MCA student interested in web development and problem solving. I am currently strengthening my skills in HTML, CSS, JavaScript and Python through practical projects.</p>
-    </section>
-    <section id="skills" class="section section-tint">
-      <div class="container"><p class="eyebrow">What I work with</p><h2>Skills</h2>
-        <ul class="skill-list"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Python</li><li>React</li><li>Git & GitHub</li></ul>
+    </div>
+    <div class="avatar-wrap">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <img src="assets/ajay-photo.jpeg" alt="Ajay Gaikwad" style="object-position:50% 15%;">
+        </div>
       </div>
-    </section>
-    <section id="projects" class="section container">
-      <p class="eyebrow">Selected work</p><h2>Projects</h2>
-      <div class="project-grid">
-        <article class="project-card"><div class="project-icon">01</div><h3>Personal Portfolio</h3><p>A responsive personal website built with HTML and CSS.</p><a href="#contact">View details →</a></article>
-        <article class="project-card"><div class="project-icon">02</div><h3>Banking System</h3><p>A learning project for account creation and basic banking transactions.</p><a href="#contact">View details →</a></article>
-        <article class="project-card"><div class="project-icon">03</div><h3>Restaurant QR Ordering</h3><p>A concept for digital menus, table orders and restaurant management.</p><a href="#contact">View details →</a></article>
+      <div class="avatar-badge">📍 <b>Maharashtra, India</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track" id="marquee-track">
+    <!-- duplicated via JS for seamless loop -->
+  </div>
+</div>
+
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="section-tag">About</span>
+      <h2>Design instincts, developer discipline.</h2>
+      <p style="margin-top:24px;">I'm <b>Ajay Dnyaneshwar Gaikwad</b>, a Web Developer, Web Designer and UI/UX & Graphic Designer based in Maharashtra, India. I hold a Bachelor's degree in Computer Science and enjoy the full arc of building for the web — sketching an interface in Figma, then shipping it with clean HTML, CSS and JavaScript.</p>
+      <p>Alongside front-end work, I'm building expertise in <b>Microsoft Azure and cloud computing</b>, including virtual machines, storage, networking and identity management — with hands-on preparation toward the Azure Administrator (AZ-104) path.</p>
+      <p>I care about interfaces that feel considered: responsive by default, fast to load, and pleasant to use on any screen.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat-card"><div class="stat-num"><span class="count" data-target="7.5">0</span></div><div class="stat-label">CGPA in B.C.S.</div></div>
+      <div class="stat-card"><div class="stat-num"><span class="count" data-target="6">0</span>+</div><div class="stat-label">Certifications earned</div></div>
+      <div class="stat-card"><div class="stat-num"><span class="count" data-target="3">0</span>+</div><div class="stat-label">Projects built</div></div>
+      <div class="stat-card"><div class="stat-num"><span class="count" data-target="1">0</span></div><div class="stat-label">Client website delivered</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">Skills</span>
+      <h2>What I work with</h2>
+      <p>A toolkit spanning front-end development, design and a growing base in cloud infrastructure.</p>
+    </div>
+    <div class="skills-cats reveal">
+      <div class="skill-card">
+        <div class="icon">🧩</div>
+        <h3>Web Development</h3>
+        <div class="chip-row">
+          <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span>
+          <span class="chip">Responsive Design</span><span class="chip">Tailwind CSS</span>
+        </div>
       </div>
-    </section>
-    <section id="contact" class="section section-tint">
-      <div class="container"><p class="eyebrow">Let's connect</p><h2>Contact Me</h2>
-        <form class="contact-form">
-          <label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" required>
-          <label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" required>
-          <label for="message">Message</label><textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
-          <button class="button" type="submit">Send Message</button>
-        </form>
+      <div class="skill-card">
+        <div class="icon">⌨</div>
+        <h3>Programming</h3>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">PHP</span>
+        </div>
       </div>
-    </section>
-  </main>
-  <footer class="site-footer"><div class="container">© 2026 Ajay Gaikwad · Built with HTML & CSS</div></footer>
+      <div class="skill-card">
+        <div class="icon">🗄</div>
+        <h3>Database & Backend</h3>
+        <div class="chip-row">
+          <span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Firebase</span><span class="chip">SQLite</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🎨</div>
+        <h3>UI/UX & Design</h3>
+        <div class="chip-row">
+          <span class="chip">UI/UX Design</span><span class="chip">Figma</span><span class="chip">Adobe XD</span><span class="chip">Adobe Illustrator</span><span class="chip">Graphic Design</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="icon">☁</div>
+        <h3>Cloud & Tools</h3>
+        <div class="chip-row">
+          <span class="chip">Microsoft Azure</span><span class="chip">Cloud Computing</span><span class="chip">Git / GitHub</span><span class="chip">VS Code</span><span class="chip">XAMPP</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="icon">✦</div>
+        <h3>Strengths</h3>
+        <div class="chip-row">
+          <span class="chip">Creative Problem Solving</span><span class="chip">Team Collaboration</span><span class="chip">Fast Learning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">Experience</span>
+      <h2>Hands-on work</h2>
+      <p>Internship exposure and real client work, from first wireframe to a live website.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h3>Hotel Vanashree & Lodging — Website Design & Development</h3>
+        <div class="tl-meta"><span class="tag">Client Website</span><span class="tag">HTML · CSS · JavaScript</span></div>
+        <ul>
+          <li>Designed and built a full responsive business website end-to-end for a hotel and lodging business.</li>
+          <li>Structured the site around About, menu highlights, rooms & banquet hall, facilities, guest reviews and a contact/location section.</li>
+          <li>Added a responsive navigation bar, clear call-to-action buttons and Google Maps integration for directions.</li>
+          <li>Built a single consistent visual system so the site looks and behaves the same across mobile, tablet and desktop.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h3>Web Development & Design Intern — Veda Technology</h3>
+        <div class="tl-meta"><span class="tag">Internship</span></div>
+        <ul>
+          <li>Gained hands-on exposure to web development, website creation and portfolio building.</li>
+          <li>Worked with core web technologies and design principles to build clean, responsive, user-friendly interfaces.</li>
+          <li>Developed a practical understanding of pairing visual design with functional front-end implementation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">Projects</span>
+      <h2>Things I've built</h2>
+    </div>
+    <div class="project-grid reveal">
+      <div class="project-card">
+        <h3>Smart Staff Attendance App</h3>
+        <p>A concept for secure staff management covering attendance, leave, meetings, notifications and reporting — designed to work offline via SQLite with Firebase/cloud sync, role-based flows for Director, HOD and Staff, and planned face-recognition and location-based check-in.</p>
+        <div class="project-tags"><span>SQLite</span><span>Firebase</span><span>Concept Design</span></div>
+      </div>
+      <div class="project-card">
+        <h3>Certificate Verification System</h3>
+        <p>A UI/UX and web project concept for verifying certificates using blockchain principles, with a planned PHP backend for issuing and validating records.</p>
+        <div class="project-tags"><span>PHP</span><span>UI/UX</span><span>Blockchain Concept</span></div>
+      </div>
+      <div class="project-card">
+        <h3>Hotel Vanashree & Lodging</h3>
+        <p>Responsive business website for a hotel and lodging service, with rooms, facilities, reviews and location sections — see the Experience section for details.</p>
+        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="certifications">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">Certifications</span>
+      <h2>Verified learning</h2>
+      <p>Hover a card to see issue details. Six certifications across cybersecurity, analytics, AI, design and data.</p>
+    </div>
+    <div class="cert-grid reveal">
+
+      <div class="cert-card">
+        <div class="cert-inner">
+          <div class="cert-face cert-front">
+            <div><span class="cert-issuer">Tata · Forage</span><h3>Cybersecurity Analyst Job Simulation</h3></div>
+            <div class="cert-date">Nov 1, 2025</div>
+          </div>
+          <div class="cert-face cert-back">
+            <div class="cert-back-title">IAM Fundamentals</div>
+            <p>Identity & access management strategy, custom IAM solutions and platform integration.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-inner">
+          <div class="cert-face cert-front">
+            <div><span class="cert-issuer">Google</span><h3>Google Analytics Certification</h3></div>
+            <div class="cert-date">Dec 28, 2025 · Valid to Dec 2026</div>
+          </div>
+          <div class="cert-face cert-back">
+            <div class="cert-back-title">ID 170329835</div>
+            <p>Certified in Google Analytics reporting and measurement fundamentals.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-inner">
+          <div class="cert-face cert-front">
+            <div><span class="cert-issuer">IBM SkillsBuild</span><h3>Artificial Intelligence Fundamentals</h3></div>
+            <div class="cert-date">Dec 23, 2025</div>
+          </div>
+          <div class="cert-face cert-back">
+            <div class="cert-back-title">Credly Verified</div>
+            <p>Core AI concepts and fundamentals issued by IBM SkillsBuild.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-inner">
+          <div class="cert-face cert-front">
+            <div><span class="cert-issuer">Infosys Springboard</span><h3>Cybersecurity Fundamentals</h3></div>
+            <div class="cert-date">Dec 25, 2025</div>
+          </div>
+          <div class="cert-face cert-back">
+            <div class="cert-back-title">Course Completion</div>
+            <p>Foundational course covering core cybersecurity concepts.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-inner">
+          <div class="cert-face cert-front">
+            <div><span class="cert-issuer">Microsoft Elevate</span><h3>Power BI for Business Applications</h3></div>
+            <div class="cert-date">Dec 22, 2025 · 20-hour course</div>
+          </div>
+          <div class="cert-face cert-back">
+            <div class="cert-back-title">With FICE</div>
+            <p>Completed via Microsoft Learn in collaboration with FICE.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-inner">
+          <div class="cert-face cert-front">
+            <div><span class="cert-issuer">Tata · Forage</span><h3>Branding & Design Job Simulation</h3></div>
+            <div class="cert-date">Sep 9, 2026</div>
+          </div>
+          <div class="cert-face cert-back">
+            <div class="cert-back-title">Brand & Product Design</div>
+            <p>Brand authenticity, product design and craft, digital marketing and community building.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">Education</span>
+      <h2>Academic background</h2>
+    </div>
+    <div class="edu-list reveal">
+      <div class="edu-item">
+        <div><h3>Bachelor of Computer Science (BCS)</h3><div class="school">Deogiri Institute of Technology and Management Studies, Chhatrapati Sambhajinagar</div></div>
+        <div class="edu-score">7.5 CGPA</div>
+      </div>
+      <div class="edu-item">
+        <div><h3>Higher Secondary Certificate (12th)</h3><div class="school">Janata Vidyalaya & Junior College of Science, Yeola, Nashik</div></div>
+        <div class="edu-score">64.40%</div>
+      </div>
+      <div class="edu-item">
+        <div><h3>Secondary School Certificate (10th)</h3><div class="school">Janata Vidyalaya, Yeola, Nashik</div></div>
+        <div class="edu-score">77.40%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="section-tag">Contact</span>
+      <h2>Let's build something <span class="grad-text">good together.</span></h2>
+      <p class="lede">Open to web development, web design and UI/UX opportunities. Reach out and I'll get back to you.</p>
+      <div class="contact-list">
+        <a href="mailto:ajaygaikwad0820@gmail.com"><span class="ic">✉</span> ajaygaikwad0820@gmail.com</a>
+        <a href="tel:+919637243692"><span class="ic">☎</span> +91 96372 43692</a>
+        <a href="https://linkedin.com/in/ajay-gaikwad-658a35294" target="_blank" rel="noopener"><span class="ic">in</span> linkedin.com/in/ajay-gaikwad</a>
+        <a href="https://github.com/ajaygaikwad2328-hue" target="_blank" rel="noopener"><span class="ic">GH</span> github.com/ajaygaikwad2328-hue</a>
+      </div>
+    </div>
+    <div class="contact-card reveal">
+      <h3>Based in Maharashtra, India</h3>
+      <p>Open to web development, web design and UI/UX opportunities. Feel free to reach out by email, phone or LinkedIn.</p>
+      <span class="avail-dot"><span class="d"></span> Available for new opportunities</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="brand"><span class="brand-mark">AG</span> Ajay Gaikwad</div>
+    <div class="footer-socials">
+      <a href="mailto:ajaygaikwad0820@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/ajay-gaikwad-658a35294" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ajaygaikwad2328-hue" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-note">© 2026 Ajay Gaikwad. Built with HTML, CSS & JavaScript.</div>
+  </div>
+</footer>
+
+<script>
+  // role cycler
+  const roles = ["responsive websites", "clean UI/UX", "digital brand identities", "cloud-ready apps"];
+  let ri = 0;
+  const roleEl = document.getElementById('role-text');
+  function cycleRole(){
+    ri = (ri + 1) % roles.length;
+    roleEl.style.opacity = 0;
+    setTimeout(()=>{ roleEl.textContent = roles[ri]; roleEl.style.opacity = 1; }, 300);
+  }
+  roleEl.style.transition = 'opacity .3s ease';
+  setInterval(cycleRole, 2600);
+
+  // marquee content (duplicated for seamless loop)
+  const items = ["HTML5","CSS3","JavaScript","Python","PHP","Figma","Adobe XD","Adobe Illustrator","Microsoft Azure","MySQL","MongoDB","Firebase","Tailwind CSS","Git & GitHub"];
+  const track = document.getElementById('marquee-track');
+  const build = () => items.map(i => `<span class="marquee-item">${i}<span class="sep">✦</span></span>`).join('');
+  track.innerHTML = build() + build();
+
+  // count-up stats
+  const counters = document.querySelectorAll('.count');
+  const counted = new WeakSet();
+  const countObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting && !counted.has(entry.target)){
+        counted.add(entry.target);
+        const target = parseFloat(entry.target.dataset.target);
+        const isDecimal = target % 1 !== 0;
+        let cur = 0;
+        const step = target / 40;
+        const tick = () => {
+          cur += step;
+          if(cur >= target){ entry.target.textContent = isDecimal ? target.toFixed(1) : target; return; }
+          entry.target.textContent = isDecimal ? cur.toFixed(1) : Math.floor(cur);
+          requestAnimationFrame(tick);
+        };
+        tick();
+      }
+    });
+  }, {threshold:0.5});
+  counters.forEach(c => countObserver.observe(c));
+
+  // reveal on scroll
+  const revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){ entry.target.classList.add('in'); revealObserver.unobserve(entry.target); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
 </body>
 </html>
